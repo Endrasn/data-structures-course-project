@@ -18,13 +18,15 @@
 | [include/bitstream.h](include/bitstream.h) | 声明按位读写、字节对齐和填充检查接口。 |
 | [src/bitstream.c](src/bitstream.c) | 按最高位优先打包和读取，校验零填充。 |
 | [tests/test_bitstream.c](tests/test_bitstream.c) | 核对实际字节、跨字节读写、补齐、EOF 及非法参数。 |
-| [include/codec.h](include/codec.h) | 定义 HUF1 模式、统计结果和统一状态码，声明压缩、解压、分析和比对接口，待实现。 |
+| [include/codec.h](include/codec.h) | 定义 HUF1 模式、统计结果和统一状态码，声明压缩、解压、分析和比对接口。 |
+| [src/codec.c](src/codec.c) | 处理 HUF1 频度表头、正文编解码、统计与逐字节比对。 |
+| [tests/test_codec.c](tests/test_codec.c) | 检查归档字节、独立进程解压、损坏样例和已有文件保护。 |
 
 ## 工程文件
 
 | 文件 | 用途 |
 | --- | --- |
-| [Makefile](Makefile) | 编译和运行四组测试，为每次运行分配并清理专用临时目录。 |
+| [Makefile](Makefile) | 编译和运行五组测试，为每次运行分配并清理专用临时目录。 |
 | [README.md](README.md) | 项目简介、当前进度、测试命令及环境要求。 |
 | [AGENTS.md](AGENTS.md) | 协作、实现、验证和交付约定。 |
 | [FILES.md](FILES.md) | 本文件，记录各文件职责和实现状态。 |
