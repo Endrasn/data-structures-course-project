@@ -97,4 +97,4 @@ flowchart LR
 | 0 到 255 各一次 | 堆峰值 256，树恰有 511 个节点，所有码长为 8 |
 | 截断、重复叶子、非零填充 | 按故障位置分别检查错误码，并确认原件未被覆盖 |
 
-在 `feature/huffman-core` 分支上，`make test` 覆盖五个核心模块，并在第二个进程中解压两种归档。CLI 验收另行执行。
+在 `feature/huffman-core` 分支上，`cmake --workflow --preset debug` 覆盖五个核心模块，并在第二个进程中解压两种归档。CLI 验收另行执行。
