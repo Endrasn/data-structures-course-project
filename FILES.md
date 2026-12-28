@@ -33,3 +33,7 @@
 | [LICENSE](LICENSE) | MIT 许可证及版权声明。 |
 | [docs/architecture.md](docs/architecture.md) | 模块依赖、归档格式和手算样例。 |
 | [docs/interfaces.md](docs/interfaces.md) | 函数调用、数据归属、错误处理和验收条件。 |
+| [docs/for_human/total.md](docs/for_human/total.md) | 组员阅读入口，介绍项目目标、核心概念和进度。 |
+| [docs/for_human/huffman_core.md](docs/for_human/huffman_core.md) | 对照源码理解五个模块和测试。 |
+| [docs/for_human/huf1_format_and_example.md](docs/for_human/huf1_format_and_example.md) | 逐位推导两种文件头和正文。 |
+| [docs/for_human/team_workflow.md](docs/for_human/team_workflow.md) | 分工、分支协作、合并顺序和验证命令。 |
