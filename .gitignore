@@ -7,6 +7,12 @@ plan.md
 /docs/*
 !/docs/architecture.md
 !/docs/interfaces.md
+!/docs/for_human/
+/docs/for_human/*
+!/docs/for_human/total.md
+!/docs/for_human/team_workflow.md
+!/docs/for_human/huffman_core.md
+!/docs/for_human/huf1_format_and_example.md
 !/docs/report/
 !/docs/qa.md
 /Temp/
