@@ -11,7 +11,7 @@ test sanitize test-large:
 	work=$$(mktemp -d "$$PWD/Temp/unit.XXXXXXXX"); \
 	trap 'rm -rf "$$work"' EXIT; \
 	export TMPDIR="$$work"; \
-	for module in min_heap freq huffman; do \
+	for module in min_heap freq huffman bitstream; do \
 	    set -- "src/$$module.c"; \
 	    if [ "$$module" = huffman ]; then set -- "$$@" src/min_heap.c src/freq.c; fi; \
 	    $(CC) $(CPPFLAGS) -Iinclude $(CFLAGS) $(WARNINGS) $(if $(filter sanitize,$@),$(SAN_FLAGS)) \

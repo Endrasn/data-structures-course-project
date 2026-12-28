@@ -15,14 +15,16 @@
 | [include/huffman.h](include/huffman.h) | 定义堆已使用的节点池、下标和空值标记，以及建树和码表生成接口。 |
 | [src/huffman.c](src/huffman.c) | 用最小堆合并节点，通过深度优先遍历检查树结构并生成前缀码。 |
 | [tests/test_huffman.c](tests/test_huffman.c) | 从文件统计到编码的联合测试，检查同频排序、最大权重、最长码字和非法树。 |
-| [include/bitstream.h](include/bitstream.h) | 声明按位读写、字节对齐和填充检查接口，待实现。 |
+| [include/bitstream.h](include/bitstream.h) | 声明按位读写、字节对齐和填充检查接口。 |
+| [src/bitstream.c](src/bitstream.c) | 按最高位优先打包和读取，校验零填充。 |
+| [tests/test_bitstream.c](tests/test_bitstream.c) | 核对实际字节、跨字节读写、补齐、EOF 及非法参数。 |
 | [include/codec.h](include/codec.h) | 定义 HUF1 模式、统计结果和统一状态码，声明压缩、解压、分析和比对接口，待实现。 |
 
 ## 工程文件
 
 | 文件 | 用途 |
 | --- | --- |
-| [Makefile](Makefile) | 编译和运行三组测试，为每次运行分配并清理专用临时目录。 |
+| [Makefile](Makefile) | 编译和运行四组测试，为每次运行分配并清理专用临时目录。 |
 | [README.md](README.md) | 项目简介、当前进度、测试命令及环境要求。 |
 | [AGENTS.md](AGENTS.md) | 协作、实现、验证和交付约定。 |
 | [FILES.md](FILES.md) | 本文件，记录各文件职责和实现状态。 |
