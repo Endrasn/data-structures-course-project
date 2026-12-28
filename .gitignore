@@ -1,13 +1,3 @@
-/docs/*
-!/docs/architecture.md
-!/docs/interfaces.md
-!/docs/for_human/
-/docs/for_human/**
-!/docs/for_human/**/
-!/docs/for_human/**/*.md
-!/docs/report/
-!/docs/qa.md
-
 plan.md
 AGENTS.md
 CLAUDE.md
