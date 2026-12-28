@@ -19,7 +19,7 @@
 | [src/bitstream.c](src/bitstream.c) | 按最高位优先打包和读取，校验零填充。 |
 | [tests/test_bitstream.c](tests/test_bitstream.c) | 核对实际字节、跨字节读写、补齐、EOF 及非法参数。 |
 | [include/codec.h](include/codec.h) | 定义 HUF1 模式、统计结果和统一状态码，声明压缩、解压、分析和比对接口。 |
-| [src/codec.c](src/codec.c) | 处理 HUF1 频度表头、正文编解码、统计与逐字节比对。 |
+| [src/codec.c](src/codec.c) | 处理 HUF1 频度表头、前序树头、正文编解码、统计与逐字节比对。 |
 | [tests/test_codec.c](tests/test_codec.c) | 检查归档字节、独立进程解压、损坏样例和已有文件保护。 |
 
 ## 工程文件

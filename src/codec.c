@@ -74,6 +74,99 @@ static CodecStatus read_bit(BitReader *reader, uint8_t *bit)
     return status == BIT_OK ? CODEC_OK : CODEC_IO_ERROR;
 }
 
+/* 非空树有 k 个叶子和 k-1 个内部节点，前序表示占 10k-1 位。 */
+static uint64_t tree_header_size(const HuffTree *tree)
+{
+    unsigned leaves = (tree->count + 1u) / 2;
+    return HUFF_PREFIX_BYTES + (10 * leaves + 6) / 8;
+}
+
+static bool write_node(BitWriter *writer, const HuffTree *tree, HuffIndex index)
+{
+    const HuffNode *node = &tree->nodes[index];
+    bool leaf = node->left == HUFF_NONE;
+    if (bit_writer_write_bit(writer, leaf) != BIT_OK) {
+        return false;
+    }
+    if (!leaf) {
+        return write_node(writer, tree, node->left) &&
+               write_node(writer, tree, node->right);
+    }
+    for (int i = 7; i >= 0; --i) {
+        if (bit_writer_write_bit(writer, (node->symbol >> i) & 1) != BIT_OK) {
+            return false;
+        }
+    }
+    return true;
+}
+
+typedef struct {
+    BitReader reader;
+    bool seen[HUFF_SYMBOLS];
+    uint16_t next_order;
+} TreeParser;
+
+static CodecStatus read_node(TreeParser *parser, HuffTree *tree,
+                             HuffIndex *index, unsigned depth)
+{
+    if (tree->count >= HUFF_MAX_NODES) {
+        return CODEC_INVALID_HEADER;
+    }
+    uint8_t leaf;
+    CodecStatus status = read_bit(&parser->reader, &leaf);
+    if (status != CODEC_OK) {
+        return status;
+    }
+    *index = tree->count++;
+    HuffNode *node = &tree->nodes[*index];
+    *node = (HuffNode){.left = HUFF_NONE, .right = HUFF_NONE};
+    if (leaf) {
+        for (int i = 7; i >= 0; --i) {
+            uint8_t bit;
+            status = read_bit(&parser->reader, &bit);
+            if (status != CODEC_OK) {
+                return status;
+            }
+            node->symbol |= (uint8_t)(bit << i);
+        }
+        if (parser->seen[node->symbol]) {
+            return CODEC_INVALID_HEADER;
+        }
+        parser->seen[node->symbol] = true;
+        node->order_id = node->symbol;
+        return CODEC_OK;
+    }
+    if (depth >= HUFF_MAX_BITS || parser->next_order >= HUFF_MAX_NODES) {
+        return CODEC_INVALID_HEADER;
+    }
+    node->order_id = parser->next_order++;
+    status = read_node(parser, tree, &node->left, depth + 1);
+    if (status != CODEC_OK) {
+        return status;
+    }
+    return read_node(parser, tree, &node->right, depth + 1);
+}
+
+static CodecStatus read_tree(FILE *in, HuffTree *tree, CodecStats *stats)
+{
+    tree->count = 0;
+    tree->root = HUFF_NONE;
+    if (stats->orig_size) {
+        TreeParser parser = {.next_order = HUFF_SYMBOLS};
+        bit_reader_init(&parser.reader, in);
+        CodecStatus status = read_node(&parser, tree, &tree->root, 0);
+        if (status != CODEC_OK) {
+            return status;
+        }
+        if (bit_reader_align(&parser.reader) != BIT_OK ||
+            (tree->count + 1u) / 2 > stats->orig_size) {
+            return CODEC_INVALID_HEADER;
+        }
+    }
+    stats->header_size = tree_header_size(tree);
+    return CODEC_OK;
+}
+
 static CodecStatus write_header(FILE *out, const FreqTable *table,
                                 const HuffTree *tree, CodecStats *stats)
 {
@@ -81,7 +174,16 @@ static CodecStatus write_header(FILE *out, const FreqTable *table,
         !write_le(out, stats->orig_size, 8)) {
         return CODEC_IO_ERROR;
     }
-    (void)tree;
+    if (stats->mode == HEADER_TREE) {
+        BitWriter writer;
+        bit_writer_init(&writer, out);
+        if ((tree->count && !write_node(&writer, tree, tree->root)) ||
+            bit_writer_align(&writer) != BIT_OK) {
+            return CODEC_IO_ERROR;
+        }
+        stats->header_size = tree_header_size(tree);
+        return CODEC_OK;
+    }
     for (size_t i = 0; i < HUFF_SYMBOLS; ++i) {
         if (!write_le(out, table->count[i], 4)) {
             return CODEC_IO_ERROR;
@@ -105,12 +207,19 @@ static CodecStatus read_header(FILE *in, FreqTable *table, HuffTree *tree,
     if (mode == EOF) {
         return read_error(in);
     }
-    if (mode != HEADER_FREQ) {
+    if (mode != HEADER_FREQ && mode != HEADER_TREE) {
         return CODEC_INVALID_HEADER;
     }
     stats->mode = (HeaderMode)mode;
     if (!read_le(in, &stats->orig_size, 8)) {
         return read_error(in);
+    }
+    if (mode == HEADER_TREE) {
+        /* 两种模式都以 256 个 32 位计数为输入，限制位数累加的上界。 */
+        if (stats->orig_size > (uint64_t)HUFF_SYMBOLS * UINT32_MAX) {
+            return CODEC_INVALID_HEADER;
+        }
+        return read_tree(in, tree, stats);
     }
     uint64_t sum = 0;
     for (size_t i = 0; i < HUFF_SYMBOLS; ++i) {
@@ -270,7 +379,7 @@ static CodecStatus transform(const char *source, const char *target,
 CodecStatus encode_file(const char *source, const char *target, HeaderMode mode,
                         CodecStats *stats)
 {
-    if (mode != HEADER_FREQ) {
+    if (mode != HEADER_FREQ && mode != HEADER_TREE) {
         return CODEC_INVALID_ARGUMENT;
     }
     return transform(source, target, mode, true, stats);
