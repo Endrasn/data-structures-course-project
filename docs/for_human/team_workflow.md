@@ -41,6 +41,8 @@
 
 ## 4. 本地验证
 
+第一次配置环境请先看 [Windows 安装与 CMake / CTest 使用指南](cmake_ctest.md)。
+
 在包含核心实现的分支根目录使用 CMake 3.25 或更高版本。Windows 和 macOS 使用同一条日常验证命令。
 
 ```sh

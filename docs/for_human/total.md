@@ -72,7 +72,7 @@ flowchart TD
 | 部分 | 状态 | 说明 |
 | :--- | :--- | :--- |
 | 五个核心模块头文件与实现 | 已完成 | 位于 `feature/huffman-core` 分支（提交 `cf63caf`） |
-| 五组单元测试与独立进程解压校验 | 已完成 | 可通过 CMake 的 `debug`、`sanitize`、`large` 工作流 运行 |
+| 五组单元测试与独立进程解压校验 | 已完成 | 可通过 CMake 的 `debug`、`sanitize`、`large` 工作流运行 |
 | 命令行入口 `src/main.c` | 待开发 | 规划由 `feature/freq-cli` 分支完成 |
 | CMake 构建与 CTest | macOS 已验证 | `feature/freq-cli` 后续接入 CLI 并验证 Windows |
 | 合成日志样本、故障注入、基准测速与图表 | 待开发 | 规划由 `feature/tests-bench` 分支完成 |
@@ -80,7 +80,9 @@ flowchart TD
 
 ## 6. 文档导航
 
-`docs/for_human/` 目录下的 4 篇说明文档分工如下：
+`docs/for_human/` 目录下的 5 篇说明文档按阅读目的整理如下。
+
+- [cmake_ctest.md](cmake_ctest.md) 介绍 Windows 安装、核心分支检出、构建和测试排错。
 
 - [total.md](total.md)：本文件，项目总览与核心概念。
 - [huffman_core.md](huffman_core.md)：深入讲解 `feature/huffman-core` 分支里五个核心模块的实现原理、数据结构选择、边界处理与测试体系。

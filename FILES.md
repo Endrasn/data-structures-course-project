@@ -26,9 +26,9 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| [CMakeLists.txt](CMakeLists.txt) | 构建 C11 静态库 huffcore，注册 CTest 测试和可选检查。 |
-| [CMakePresets.json](CMakePresets.json) | 定义 debug、sanitize 和 large 配置、构建、测试与工作流预设。 |
-| [tests/run_case.cmake](tests/run_case.cmake) | 隔离每次测试的工作目录，启动独立解压进程并清理样本。 |
+| [CMakeLists.txt](https://github.com/Endrasn/data-structures-course-project/blob/f97ac3183796db1c812ebebcead770a2ee62c3ee/CMakeLists.txt) | 构建 C11 静态库 huffcore，注册 CTest 测试和可选检查。 |
+| [CMakePresets.json](https://github.com/Endrasn/data-structures-course-project/blob/f97ac3183796db1c812ebebcead770a2ee62c3ee/CMakePresets.json) | 定义 debug、sanitize 和 large 配置、构建、测试与工作流预设。 |
+| [tests/run_case.cmake](https://github.com/Endrasn/data-structures-course-project/blob/f97ac3183796db1c812ebebcead770a2ee62c3ee/tests/run_case.cmake) | 隔离每次测试的工作目录，启动独立解压进程并清理样本。 |
 | [README.md](README.md) | 项目简介、当前进度、测试命令及环境要求。 |
 | [FILES.md](FILES.md) | 本文件，记录各文件职责和实现状态。 |
 | [.gitignore](.gitignore) | 指定不纳入版本控制的文件。 |
@@ -39,3 +39,4 @@
 | [docs/for_human/huffman_core.md](docs/for_human/huffman_core.md) | 对照源码理解五个模块和测试。 |
 | [docs/for_human/huf1_format_and_example.md](docs/for_human/huf1_format_and_example.md) | 逐位推导两种文件头和正文。 |
 | [docs/for_human/team_workflow.md](docs/for_human/team_workflow.md) | 分工、分支协作、合并顺序和验证命令。 |
+| [docs/for_human/cmake_ctest.md](docs/for_human/cmake_ctest.md) | Windows 工具安装、分支选择、CMake 工作流与 CTest 排错。 |
