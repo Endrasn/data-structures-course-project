@@ -13,7 +13,7 @@
 | `f21fff0` | 实现 HUF1 `freq` 模式归档、独立解压、统计分析与逐字节比对 | `src/codec.c`、`tests/test_codec.c` |
 | `cf63caf` | 新增 HUF1 `tree`（前序树位流）模式，并与 `freq` 共享正文编解码 | `src/codec.c`、`include/codec.h`、`tests/test_codec.c` |
 
-目前该分支尚未包含命令行入口 `src/main.c`、CMake 构建文件和日志基准测试脚本，这些内容按分工留给其他分支完成。
+目前该分支尚未包含命令行入口 `src/main.c`和日志基准测试脚本，这些内容按分工留给其他分支完成。
 
 ## 2. 五大核心模块原理详解
 
@@ -110,13 +110,13 @@ C 标准库的文件读写最小单位是**字节（8 位）**，没有“写入
 
 ## 3. 测试体系验证了什么
 
-当前 [Makefile](https://github.com/Endrasn/data-structures-course-project/blob/cf63caf3bb1792d683ae49f5802ffb0e9f4f78e1/Makefile) 使用严格编译选项 `-std=c11 -Wall -Wextra -Wpedantic -Werror` 提供三个测试目标，每次运行都在 `Temp/` 下创建独立临时目录并在退出时自动清理：
+核心代码编译为 C11 静态库 `huffcore`。五个测试程序分别链接该库。CTest 通过 `tests/run_case.cmake` 分配独立工作目录，支持并行运行。编解码测试先生成归档，再启动 `test_codec --restore`，两个进程只通过文件传递数据。
 
 | 命令 | 验证内容 |
-| :--- | :--- |
-| `make test` | 依次编译并运行 `min_heap`、`freq`、`huffman`、`bitstream`、`codec` 五组单元测试，覆盖正常、边界和错误路径；最后还会**单独再启动一次进程**执行 `./test_codec --restore`，验证两种归档都能脱离压缩进程独立解压并逐字节一致 |
-| `make sanitize` | 启用 AddressSanitizer 和 UndefinedBehaviorSanitizer 运行常规测试，专门抓数组越界、内存错误和未定义行为 |
-| `make test-large` | 额外验证 64 位文件长度和单项频度溢出边界（逻辑文件大小为 4 GiB 加 1 字节，建议在支持稀疏文件的 64 位文件系统上运行） |
+| --- | --- |
+| `cmake --workflow --preset debug` | 配置、编译和运行五组测试，覆盖两种模式的独立解压 |
+| `cmake --workflow --preset sanitize` | macOS/Linux 下检查内存错误与未定义行为 |
+| `cmake --workflow --preset large` | 额外检查 64 位文件长度和单项频度溢出，预留至少 4 GiB 加 1 字节空间 |
 
 各模块测试的重点覆盖如下：
 - `test_min_heap`：空堆、满堆、无效参数、同频按 `order_id` 排序、64 位大权重、建树时动态追加节点。

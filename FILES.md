@@ -26,7 +26,9 @@
 
 | 文件 | 用途 |
 | --- | --- |
-| `Makefile` | 编译和运行五组测试，为每次运行分配并清理专用临时目录。 |
+| [CMakeLists.txt](CMakeLists.txt) | 构建 C11 静态库 huffcore，注册 CTest 测试和可选检查。 |
+| [CMakePresets.json](CMakePresets.json) | 定义 debug、sanitize 和 large 配置、构建、测试与工作流预设。 |
+| [tests/run_case.cmake](tests/run_case.cmake) | 隔离每次测试的工作目录，启动独立解压进程并清理样本。 |
 | [README.md](README.md) | 项目简介、当前进度、测试命令及环境要求。 |
 | [FILES.md](FILES.md) | 本文件，记录各文件职责和实现状态。 |
 | [.gitignore](.gitignore) | 指定不纳入版本控制的文件。 |

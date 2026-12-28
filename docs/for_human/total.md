@@ -72,9 +72,9 @@ flowchart TD
 | 部分 | 状态 | 说明 |
 | :--- | :--- | :--- |
 | 五个核心模块头文件与实现 | 已完成 | 位于 `feature/huffman-core` 分支（提交 `cf63caf`） |
-| 五组单元测试与独立进程解压校验 | 已完成 | 可通过 `make test`、`make sanitize`、`make test-large` 运行 |
+| 五组单元测试与独立进程解压校验 | 已完成 | 可通过 CMake 的 `debug`、`sanitize`、`large` 工作流 运行 |
 | 命令行入口 `src/main.c` | 待开发 | 规划由 `feature/freq-cli` 分支完成 |
-| CMake 跨平台构建与 Windows 验证 | 待开发 | 规划由 `feature/freq-cli` 分支完成 |
+| CMake 构建与 CTest | macOS 已验证 | `feature/freq-cli` 后续接入 CLI 并验证 Windows |
 | 合成日志样本、故障注入、基准测速与图表 | 待开发 | 规划由 `feature/tests-bench` 分支完成 |
 | 课程报告 PDF、答辩问答记录表 `docs/qa.md` 与演示 | 待完成 | 规划由 `docs/report-qa` 分支完成 |
 

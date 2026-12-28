@@ -10,7 +10,7 @@
 | :--- | :--- | :--- |
 | `main` | 主分支（仅接收审核通过的合并与阶段标签） | 可复现的已验收版本 |
 | `feature/huffman-core` | 核心开发与合并负责人：架构设计、核心算法、位流与双模式编解码、审核各分支 | 5 个核心模块与 5 组单元测试（**已完成**） |
-| `feature/freq-cli` | 工程与命令行负责人：基于核心库实现 `src/main.c`，完善 Makefile、CMake 和 README | 四条 CLI 命令、跨平台构建与复现说明 |
+| `feature/freq-cli` | 工程与命令行负责人：基于核心库实现 `src/main.c`，接入 CMake 目标并更新 README | 四条 CLI 命令、跨平台构建与复现说明 |
 | `feature/tests-bench` | 测试与实验负责人：准备合成日志、端到端测试、故障注入、基准测速 | 无损校验记录、性能数据与对比图表 |
 | `docs/report-qa` | 组长、答辩主讲与文档负责人：进度协调、课程报告、`docs/qa.md`、答辩 PPT 与演示 | 最终报告 PDF、答辩材料与现场讲解 |
 
@@ -30,7 +30,7 @@
 - **`feature/freq-cli`（命令行与跨平台构建）**：
   - 编写 `src/main.c`（只需 `#include "codec.h"`），接入 `compress [-H freq|tree]`、`decompress`、`verify`、`stats` 四条命令。
   - 注意检查命令参数、空文件路径、未知选项和 `codec_status_message` 的错误输出，并返回正确的非零退出码。
-  - 完善 `CMakeLists.txt` / CTest，并在 Windows（CLion/VS）与 macOS/Linux 上验证构建与测试通过，更新 [README.md](../../README.md)。
+  - 在 `CMakeLists.txt` 中为 CLI 添加可执行目标并链接 `huffcore`，补充 CTest 命令行测试，在 Windows（CLion/VS）与 macOS/Linux 上验证构建与测试通过，更新 [README.md](../../README.md)。
 - **`feature/tests-bench`（实验数据与性能评估）**：
   - 准备至少两类合成/脱敏日志（访问日志、错误日志），覆盖 `1 KiB`、`100 KiB`、`1 MiB`、`10 MiB` 四档规模，分别跑 `freq` 与 `tree` 两种模式（共 16 组）。
   - 按固定步骤预热 1 次、正式运行 5 次取中位数，记录 `S_orig`、`S_comp`、`S_rest`、头部开销、压缩率、编解码耗时与吞吐速度（MiB/s）。
@@ -39,18 +39,14 @@
   - 按课程模板整合摘要、需求与设计、算法实现、测试与分析、总结展望、参考文献和附录，核对排版、图表编号与引用。
   - 答辩前建立 `docs/qa.md` 现场问答记录表，并按 3 分钟流程预演：自动化测试 → `stats` 展示码长分配 → 双模式压缩/解压/校验闭环 → 篡改归档的错误检测演示。
 
-## 4. 常用本地验证命令
+## 4. 本地验证
 
-以下命令适用于包含完整实现的 `feature/huffman-core` 分支。请在 macOS 或 Linux 项目根目录运行。
+在包含核心实现的分支根目录使用 CMake 3.25 或更高版本。Windows 和 macOS 使用同一条日常验证命令。
 
 ```sh
-make test        # 编译并运行全部 5 组单元测试 + 独立进程解压校验
-make sanitize    # 开启 ASan/UBSan 运行常规测试（检测内存越界和未定义行为）
-make test-large  # 额外测试 64 位文件长度和 4 GiB 单项频度溢出边界
+cmake --workflow --preset debug
 ```
 
-注意事项：
-- 如果默认编译器不是 Clang，可用 `make test CC=clang` 指定编译器。
-- `make test-large` 会创建一个逻辑大小为 4 GiB 加 1 字节的稀疏文件，建议仅在支持稀疏文件的 64 位文件系统上运行，否则可能占用相应磁盘空间。
-- 每次运行都会在 `Temp/` 下创建独立目录并在退出时自动清理，不会污染原始素材。
-- 如果修改了文件结构或命令用法，记得同步更新 [FILES.md](../../FILES.md) 和 [README.md](../../README.md)。
+日常验证应通过五组 CTest 测试。修改频度统计时加跑 `cmake --workflow --preset large`，确认有足够空间容纳 4 GiB 加 1 字节的文件。支持 Sanitizer 的 macOS/Linux 环境可运行 `cmake --workflow --preset sanitize`。
+
+提交时注明平台、编译器、预设和结果。新增文件或命令时同步更新 [FILES.md](../../FILES.md) 和 [README.md](../../README.md)。
