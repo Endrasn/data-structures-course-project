@@ -1,8 +1,12 @@
 .idea/
 
 plan.md
+/AGENTS.md
+/CLAUDE.md
 
 /docs/*
+!/docs/architecture.md
+!/docs/interfaces.md
 !/docs/report/
 !/docs/qa.md
 /Temp/
