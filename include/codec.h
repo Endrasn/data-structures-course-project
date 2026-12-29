@@ -40,7 +40,7 @@ typedef enum {
 } CodecStatus;
 
 /* 所有指针参数均必填。除 verify_files 的差异偏移外，输出只在成功时有效。
- * 文件由函数内部打开和关闭。禁止输入输出同文件，失败清理临时输出。 */
+ * 文件由函数内部打开和关闭。输出路径须不存在，失败清理本次创建的文件。 */
 CodecStatus encode_file(const char *input_path, const char *archive_path,
                         HeaderMode mode, CodecStats *stats);
 CodecStatus decode_file(const char *archive_path, const char *restore_path,
