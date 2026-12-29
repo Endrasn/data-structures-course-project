@@ -21,12 +21,14 @@
 | `include/codec.h` | 定义 HUF1 模式、统计结果和统一状态码，声明压缩、解压、分析和比对接口。 |
 | `src/codec.c` | 处理 HUF1 频度表头、前序树头、正文编解码、统计与逐字节比对。 |
 | `tests/test_codec.c` | 检查归档字节、独立进程解压、损坏样例和已有文件保护。 |
+| `src/main.c` | 命令行入口，解析 `compress`、`decompress`、`verify`、`stats` 和 `-h/--help`，调用 codec 接口、计时并打印统计或错误。 |
+| `tests/test_cli.cmake` | CTest `cli` 测试脚本：跨平台验证双模式压缩解压闭环、空文件、单字符、`stats` 输出和常见报错退出码。 |
 
 ## 工程文件
 
 | 文件 | 用途 |
 | --- | --- |
-| [CMakeLists.txt](https://github.com/Endrasn/data-structures-course-project/blob/f97ac3183796db1c812ebebcead770a2ee62c3ee/CMakeLists.txt) | 构建 C11 静态库 huffcore，注册 CTest 测试和可选检查。 |
+| `CMakeLists.txt` | 构建 C11 静态库 `huffcore` 和可执行目标 `hufflog`（链接 `huffcore`），注册 CTest 测试（含 `cli`）和可选检查。 |
 | [CMakePresets.json](https://github.com/Endrasn/data-structures-course-project/blob/f97ac3183796db1c812ebebcead770a2ee62c3ee/CMakePresets.json) | 定义 debug、sanitize 和 large 配置、构建、测试与工作流预设。 |
 | [tests/run_case.cmake](https://github.com/Endrasn/data-structures-course-project/blob/f97ac3183796db1c812ebebcead770a2ee62c3ee/tests/run_case.cmake) | 隔离每次测试的工作目录，启动独立解压进程并清理样本。 |
 | [README.md](README.md) | 项目简介、当前进度、测试命令及环境要求。 |
