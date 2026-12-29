@@ -37,6 +37,7 @@
 | [docs/interfaces.md](docs/interfaces.md) | 函数调用、数据归属、错误处理和验收条件。 |
 | [docs/for_human/total.md](docs/for_human/total.md) | 组员阅读入口，介绍项目目标、核心概念和进度。 |
 | [docs/for_human/huffman_core.md](docs/for_human/huffman_core.md) | 对照源码理解五个模块和测试。 |
+| [docs/for_human/compression_principles.md](docs/for_human/compression_principles.md) | 图解哈夫曼压缩/解压原理、跨文件函数调用链与数据结构知识点对照。 |
 | [docs/for_human/huf1_format_and_example.md](docs/for_human/huf1_format_and_example.md) | 逐位推导两种文件头和正文。 |
 | [docs/for_human/team_workflow.md](docs/for_human/team_workflow.md) | 分工、分支协作、合并顺序和验证命令。 |
 | [docs/for_human/cmake_ctest.md](docs/for_human/cmake_ctest.md) | Windows 工具安装、分支选择、CMake 工作流与 CTest 排错。 |

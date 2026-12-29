@@ -86,6 +86,7 @@ flowchart TD
 
 - [total.md](total.md)：本文件，项目总览与核心概念。
 - [huffman_core.md](huffman_core.md)：深入讲解 `feature/huffman-core` 分支里五个核心模块的实现原理、数据结构选择、边界处理与测试体系。
+- [compression_principles.md](compression_principles.md)：用 Mermaid 流程图、时序图与 ASCII 内存/位流图串起哈夫曼压缩/解压原理、跨文件函数调用链和《数据结构》知识点对照。
 - [huf1_format_and_example.md](huf1_format_and_example.md)：讲解自定义二进制格式 `HUF1` 的设计、`freq` 与 `tree` 两种头部的对比，以及 `AABC`、`ABBA`、空文件、单字节文件的完整手算推导。
 - [team_workflow.md](team_workflow.md)：讲解 4 人角色分工、5 个 Git 分支的现状与合并顺序，以及后续开发与本地测试命令。
 
