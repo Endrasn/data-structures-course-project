@@ -85,12 +85,15 @@ int main(int argc, char **argv)
         printf("header size: %" PRIu64 " bytes\n", stats.header_size);
         printf("archive size: %" PRIu64 " bytes\n", stats.archive_size);
         printf("time: %.6f s\n", seconds);
-        if (stats.orig_size == 0 || seconds <= 0.0) {
+        if (stats.orig_size == 0) {
             printf("compression ratio: N/A\n");
-            printf("speed: N/A\n");
         } else {
             double ratio = (double)stats.archive_size / (double)stats.orig_size;
             printf("compression ratio: %.4f (%.2f%%)\n", ratio, ratio * 100.0);
+        }
+        if (stats.orig_size == 0 || seconds <= 0.0) {
+            printf("speed: N/A\n");
+        } else {
             printf("speed: %.2f bytes/s\n", (double)stats.orig_size / seconds);
         }
         return EXIT_SUCCESS;
@@ -115,6 +118,7 @@ int main(int argc, char **argv)
         double seconds = (double)(finish - start) / CLOCKS_PER_SEC;
         printf("mode: %s\n", stats.mode == HEADER_TREE ? "tree" : "freq");
         printf("original size: %" PRIu64 " bytes\n", stats.orig_size);
+        printf("header size: %" PRIu64 " bytes\n", stats.header_size);
         printf("archive size: %" PRIu64 " bytes\n", stats.archive_size);
         printf("time: %.6f s\n", seconds);
         if (stats.orig_size == 0 || seconds <= 0.0) {
