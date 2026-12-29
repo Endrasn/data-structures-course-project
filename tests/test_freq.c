@@ -1,4 +1,4 @@
-/* 在 Makefile 创建的独立工作目录中测试真实二进制文件。 */
+/* 在 CTest 分配的独立工作目录中测试真实二进制文件。 */
 #include "freq.h"
 
 #ifdef NDEBUG
@@ -46,13 +46,18 @@ static void check_errors(void)
     assert(size == 42);
 }
 
-#if LONG_MAX >= UINT32_MAX
+#if defined(_WIN32) || LONG_MAX >= UINT32_MAX
 static void check_large(void)
 {
     /* 稀疏文件先写满 UINT32_MAX 个零和一个 1，随后追加一个零。 */
     FILE *file = fopen(path, "wbx");
     assert(file);
+#ifdef _WIN32
+    /* Windows 的 long 为 32 位，使用 64 位文件偏移。 */
+    assert(_fseeki64(file, (int64_t)UINT32_MAX, SEEK_SET) == 0);
+#else
     assert(fseek(file, (long)UINT32_MAX, SEEK_SET) == 0);
+#endif
     assert(fputc(1, file) == 1);
     assert(fclose(file) == 0);
 
@@ -91,7 +96,7 @@ int main(int argc, char **argv)
     check_bytes(bytes, sizeof bytes);
     puts("freq: PASS");
     if (argc == 2 && strcmp(argv[1], "--large") == 0) {
-#if LONG_MAX >= UINT32_MAX
+#if defined(_WIN32) || LONG_MAX >= UINT32_MAX
         check_large();
 #else
         fputs("Large test requires 64-bit long.\n", stderr);
