@@ -32,6 +32,9 @@ add_library(huffcore STATIC
 )
 target_include_directories(huffcore PUBLIC include)
 
+add_executable(hufflog src/main.c)
+target_link_libraries(hufflog PRIVATE huffcore)
+
 include(CTest)
 if(BUILD_TESTING)
     function(hufflog_test name target)
@@ -47,6 +50,10 @@ if(BUILD_TESTING)
         target_link_libraries(test_${module} PRIVATE huffcore)
         hufflog_test(${module} test_${module})
     endforeach()
+    add_test(NAME cli
+        COMMAND "${CMAKE_COMMAND}"
+            "-DPROGRAM=$<TARGET_FILE:hufflog>"
+            -P "${CMAKE_CURRENT_SOURCE_DIR}/tests/test_cli.cmake")
     if(HUFFLOG_LARGE_TEST)
         hufflog_test(freq_large test_freq)
         set_tests_properties(freq_large PROPERTIES LABELS large TIMEOUT 300)
