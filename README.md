@@ -78,3 +78,18 @@ ctest --preset debug -R "^codec$" -V
 ```
 
 预设将构建目录分隔在 `Temp/build/<预设名>/`。每次测试在独立目录运行，结束后清理样本，保留构建缓存和 CTest 日志。CLion、Visual Studio 或 VS Code 的 CMake Tools 可打开项目根目录并选择 `debug` 预设。接入 CLI 时，在 CMake 中创建可执行目标并链接 `huffcore`，即可继承公开头文件目录。
+
+## 复现基准实验
+
+在项目根目录执行以下命令，需要 Python 3.9+、matplotlib 3.7+ 和通过 debug 预设编译的 hufflog。
+
+```sh
+cmake --workflow --preset debug
+python -m pip install "matplotlib>=3.7"
+python -B tests/gen_logs.py
+python -B tests/check_faults.py
+python -B tests/run_bench.py
+python -B tests/plot_results.py
+```
+
+生成器使用固定种子 2026。每类日志取同一数据流的四个定长前缀，末行可能截断。两种模式使用相同输入。每组先预热一次，再分别取五次压缩、解压的耗时中位数。每次解压都执行逐字节校验。计时包含进程启动、文件读写和退出，小文件的吞吐量会受启动开销影响。速度按未压缩数据量除以耗时计算（MiB/s），压缩率为归档大小占原大小的百分比，包含头部。实测数据见 [results.csv](docs/results.csv)、[压缩率图](docs/charts/ratio.png)和[速度图](docs/charts/speed.png)。
