@@ -6,7 +6,7 @@ hufflog 是一个用 C11 编写的单文件日志归档工具。它按字节统�
 
 **第一次运行项目？** 从 [Windows 安装与 CMake / CTest 使用指南](docs/for_human/cmake_ctest.md) 开始。文档已同步到各分支，运行测试请使用 `feature/huffman-core` 分支。
 
-组员可以先读[项目总览](docs/for_human/total.md)，再按任务查看[团队分工与协作流程](docs/for_human/team_workflow.md)、[核心算法讲解](docs/for_human/huffman_core.md)和 [HUF1 手算示例](docs/for_human/huf1_format_and_example.md)。
+组员可以先读[项目总览](docs/for_human/total.md)，再按任务查看[团队分工与协作流程](docs/for_human/team_workflow.md)、[压缩原理与调用链图解](docs/for_human/compression_principles.md)、[核心算法讲解](docs/for_human/huffman_core.md)和 [HUF1 手算示例](docs/for_human/huf1_format_and_example.md)。
 
 - [总体架构](docs/architecture.md) 介绍模块关系、HUF1 格式和手算样例。
 - [接口与调用约定](docs/interfaces.md) 说明数据归属、调用顺序与错误处理。
