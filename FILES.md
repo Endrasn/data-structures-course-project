@@ -43,3 +43,15 @@
 | [docs/for_human/huf1_format_and_example.md](docs/for_human/huf1_format_and_example.md) | 逐位推导两种文件头和正文。 |
 | [docs/for_human/team_workflow.md](docs/for_human/team_workflow.md) | 分工、分支协作、合并顺序和验证命令。 |
 | [docs/for_human/cmake_ctest.md](docs/for_human/cmake_ctest.md) | Windows 工具安装、分支选择、CMake 工作流与 CTest 排错。 |
+
+## 基准实验
+
+| 文件 | 用途 |
+| --- | --- |
+| [tests/gen_logs.py](tests/gen_logs.py) | 生成两类日志、四档规模的固定种子样本。 |
+| [tests/check_faults.py](tests/check_faults.py) | 检查失败退出、差异偏移、输入保护和失败输出清理。 |
+| [tests/run_bench.py](tests/run_bench.py) | 运行 16 组 CLI 实验，校验每次还原并汇总五次正式测量。 |
+| [tests/plot_results.py](tests/plot_results.py) | 读取 CSV，分别绘制压缩率与吞吐量。 |
+| [docs/results.csv](docs/results.csv) | 本机 Debug 基准的环境、字节数、压缩率、耗时和速度。 |
+| [docs/charts/ratio.png](docs/charts/ratio.png) | 两种头部模式的归档大小占比。 |
+| [docs/charts/speed.png](docs/charts/speed.png) | 两种模式的压缩和解压速度。 |
