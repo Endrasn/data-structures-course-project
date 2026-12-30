@@ -76,7 +76,9 @@ def main():
             writer = csv.DictWriter(output, fieldnames=rows[0])
             writer.writeheader()
             writer.writerows(rows)
-        draft.replace(ROOT / "docs/results.csv")
+        data_dir = ROOT / "docs/data"
+        data_dir.mkdir(parents=True, exist_ok=True)
+        draft.replace(data_dir / "results.csv")
 
 
 if __name__ == "__main__":

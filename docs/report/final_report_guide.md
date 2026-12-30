@@ -113,7 +113,7 @@ To reduce storage redundancy in text-based server logs caused by fixed 8-bit enc
 | `cli` | 四条命令、`-h/--help`、双模式往返、`stats`、错误退出码 | CTest（`test_cli.cmake`） | 通过 |
 | 故障注入（11 项） | 不存在输入、非法 `-H`、同文件、拒绝覆盖、坏魔数、非法模式 `0xFF`、截断、重复叶子、`verify` 差异偏移 `2` | `python -B tests/check_faults.py` | 全部通过 |
 
-### 4.3 性能测试数据汇总（直接来自 `docs/results.csv`，16 组全部无损）
+### 4.3 性能测试数据汇总（直接来自 `docs/data/results.csv`，16 组全部无损）
 
 | 日志类型 | 规模 | 模式 | 原大小 `S_orig` (B) | 头大小 (B) | 归档 `S_comp` (B) | 压缩率 (%) | 压缩耗时 (s) | 解压耗时 (s) | 压缩速度 (MiB/s) | 解压速度 (MiB/s) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
@@ -213,7 +213,7 @@ To reduce storage redundancy in text-based server logs caused by fixed 8-bit enc
 | `tests/test_cli.cmake` | 四条 CLI 命令的端到端 CTest 脚本 | 155 |
 | `tests/gen_logs.py` | 固定种子 2026 生成两类 4 档合成日志 | 32 |
 | `tests/check_faults.py` | 11 项 CLI 故障注入与原文件保护检查 | 53 |
-| `tests/run_bench.py` | 运行 16 组预热+5 次中位数基准并输出 `docs/results.csv` | 83 |
+| `tests/run_bench.py` | 运行 16 组预热+5 次中位数基准并输出 `docs/data/results.csv` | 83 |
 | `tests/plot_results.py` | 用 matplotlib 绘制 `ratio.png` 与 `speed.png` | 47 |
 | `CMakeLists.txt` | C11 静态库 `huffcore`、CLI `hufflog` 与 6 组 CTest 构建定义 | 61 |
 | `CMakePresets.json` | `debug`、`sanitize`、`large` 配置/构建/测试工作流预设 | 63 |

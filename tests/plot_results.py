@@ -10,7 +10,7 @@ from gen_logs import KINDS, ROOT, SIZES
 
 def main():
     docs = ROOT / "docs"
-    with (docs / "results.csv").open(newline="", encoding="utf-8") as file:
+    with (docs / "data/results.csv").open(newline="", encoding="utf-8") as file:
         rows = {(r["log_type"], r["mode"], r["size"]): r for r in csv.DictReader(file)}
     charts = docs / "charts"
     charts.mkdir(exist_ok=True)

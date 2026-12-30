@@ -122,5 +122,5 @@ Remove-Item -Recurse -Force Temp\demo
 
 - [ ] 确认本地 `git log -1 --oneline` 与提交报告中标注的版本号一致（当前 `b9456ef`）。
 - [ ] 提前跑通一遍 `cmake --workflow --preset debug`，确保演示现场不用等首次编译。
-- [ ] 打开 `docs/charts/ratio.png`、`docs/charts/speed.png` 与 `docs/results.csv` 备用。
+- [ ] 打开 `docs/charts/ratio.png`、`docs/charts/speed.png` 与 `docs/data/results.csv` 备用。
 - [ ] 4 位成员各自通读 [qa.md](qa.md)，保持统一答法与口径。

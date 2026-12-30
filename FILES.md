@@ -52,7 +52,7 @@
 | [tests/check_faults.py](tests/check_faults.py) | 检查失败退出、差异偏移、输入保护和失败输出清理。 |
 | [tests/run_bench.py](tests/run_bench.py) | 运行 16 组 CLI 实验，校验每次还原并汇总五次正式测量。 |
 | [tests/plot_results.py](tests/plot_results.py) | 读取 CSV，分别绘制压缩率与吞吐量。 |
-| [docs/results.csv](docs/results.csv) | 本机 Debug 基准的环境、字节数、压缩率、耗时和速度。 |
+| [docs/data/results.csv](docs/data/results.csv) | 本机 Debug 基准的环境、字节数、压缩率、耗时和速度。 |
 | [docs/charts/ratio.png](docs/charts/ratio.png) | 两种头部模式的归档大小占比。 |
 | [docs/charts/speed.png](docs/charts/speed.png) | 两种模式的压缩和解压速度。 |
 
