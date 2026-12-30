@@ -1,0 +1,63 @@
+{
+  "version": 6,
+  "configurePresets": [
+    {
+      "name": "debug",
+      "binaryDir": "${sourceDir}/Temp/build/${presetName}",
+      "cacheVariables": {
+        "BUILD_TESTING": "ON",
+        "CMAKE_BUILD_TYPE": "Debug"
+      }
+    },
+    {
+      "name": "sanitize",
+      "inherits": "debug",
+      "condition": { "type": "notEquals", "lhs": "${hostSystemName}", "rhs": "Windows" },
+      "cacheVariables": { "HUFFLOG_SANITIZE": "ON" }
+    },
+    {
+      "name": "large",
+      "inherits": "debug",
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release", "HUFFLOG_LARGE_TEST": "ON" }
+    }
+  ],
+  "buildPresets": [
+    { "name": "debug", "configurePreset": "debug", "configuration": "Debug" },
+    { "name": "sanitize", "configurePreset": "sanitize", "configuration": "Debug" },
+    { "name": "large", "configurePreset": "large", "configuration": "Release" }
+  ],
+  "testPresets": [
+    {
+      "name": "debug", "configurePreset": "debug", "configuration": "Debug",
+      "output": { "outputOnFailure": true }, "execution": { "noTestsAction": "error" }
+    },
+    { "name": "sanitize", "inherits": "debug", "configurePreset": "sanitize" },
+    { "name": "large", "inherits": "debug", "configurePreset": "large", "configuration": "Release" }
+  ],
+  "workflowPresets": [
+    {
+      "name": "debug",
+      "steps": [
+        { "type": "configure", "name": "debug" },
+        { "type": "build", "name": "debug" },
+        { "type": "test", "name": "debug" }
+      ]
+    },
+    {
+      "name": "sanitize",
+      "steps": [
+        { "type": "configure", "name": "sanitize" },
+        { "type": "build", "name": "sanitize" },
+        { "type": "test", "name": "sanitize" }
+      ]
+    },
+    {
+      "name": "large",
+      "steps": [
+        { "type": "configure", "name": "large" },
+        { "type": "build", "name": "large" },
+        { "type": "test", "name": "large" }
+      ]
+    }
+  ]
+}
