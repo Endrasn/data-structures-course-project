@@ -5,3 +5,8 @@ CLAUDE.md
 /Temp/
 .DS_Store
 /report_example/
+
+# Private course reports and local metadata
+get.txt*
+/repo/
+/docs/report_writing_notes.md
