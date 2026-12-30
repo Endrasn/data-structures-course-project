@@ -55,3 +55,14 @@
 | [docs/results.csv](docs/results.csv) | 本机 Debug 基准的环境、字节数、压缩率、耗时和速度。 |
 | [docs/charts/ratio.png](docs/charts/ratio.png) | 两种头部模式的归档大小占比。 |
 | [docs/charts/speed.png](docs/charts/speed.png) | 两种模式的压缩和解压速度。 |
+
+## 报告与答辩材料
+
+| 文件 | 用途 |
+| --- | --- |
+| [docs/report/defense_brief.md](docs/report/defense_brief.md) | 答辩一页纸摘要、四人全员分工口播提纲与现场演示脚本。 |
+| [docs/report/qa.md](docs/report/qa.md) | 10 道高频答辩追问统一口径与空白《答辩情况记录表》。 |
+| [docs/report/ppt_outline.md](docs/report/ppt_outline.md) | 9 页答辩 PPT 大纲、每页要点与配图来源。 |
+| [docs/report/final_report_guide.md](docs/report/final_report_guide.md) | 最终课程设计报告素材速查（含中英文摘要、16 组数据表、测试用例表、代码行数表）。 |
+| [docs/report/proposal_draft.md](docs/report/proposal_draft.md) | 开题报告填写稿（隐私字段保留占位符）。 |
+| [docs/report/requirements_draft.md](docs/report/requirements_draft.md) | 需求分析报告填写稿（隐私字段保留占位符）。 |
